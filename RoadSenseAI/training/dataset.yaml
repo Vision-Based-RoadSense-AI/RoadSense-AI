@@ -1,0 +1,34 @@
+# training/dataset.yaml
+# RoadSense AI — Custom Dataset Configuration
+# ============================================
+# Dataset structure expected:
+#
+# dataset/
+# ├── images/
+# │   ├── train/
+# │   ├── val/
+# │   └── test/
+# └── labels/
+#     ├── train/
+#     ├── val/
+#     └── test/
+#
+# Label format: YOLO  (class cx cy w h  — all normalised 0-1)
+#
+# Sources:
+#   Pedestrian : COCO 2017, BDD100K
+#   Vehicle    : COCO 2017, KITTI, BDD100K
+#   Cyclist    : KITTI, BDD100K
+#   Pothole    : RDD2022, Roboflow Pothole Dataset
+
+path: ../dataset          # root relative to this file
+train: images/train
+val:   images/val
+test:  images/test
+
+nc: 4
+names:
+  0: Pedestrian
+  1: Vehicle
+  2: Cyclist
+  3: Pothole
